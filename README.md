@@ -10,6 +10,15 @@ DeepSeek Harness 的**终端界面**（TUI）——为当前这一版 `@deepseek
 
 社区里能直接用的 TUI（`dsh-TUI`、`deepseek-harness-tui`、`@dsh-ui/tui` 等）都锁定在 `0.2.0-rc.x` 时代：它们要么把上游的客户端内核整棵 vendored 进来，要么照搬当时的 `dsh.client` 协议。DSH 的插件面在 `0.2.1` → `0.2.3` 之间改过若干次（组合包、根守卫时序、`ctx.root.accessor`、会话事件表），旧包装上去通常卡在启动装配阶段。
 
+参考过的现成实现（都锁在旧版，没有直接沿用）：
+
+- [ccch1mneyyy/dsh-TUI](https://github.com/ccch1mneyyy/dsh-TUI)：官方推荐过的那款，`0.16.x` 对齐 DSH `0.2.0-rc.2`
+- [papachong/deepseek-harness-tui](https://github.com/papachong/deepseek-harness-tui)：OpenTUI/SolidJS，vendor 了整套客户端内核
+- [TonyWang-hub/deepseek-harness-tui](https://github.com/TonyWang-hub/deepseek-harness-tui)：in-process，订阅客户端核心
+- [zhou-tao/dsh-ui](https://github.com/zhou-tao/dsh-ui)：Ink，外挂 `127.0.0.1:3080` 的 wire 协议
+
+前三个把上游客户端内核整棵搬进仓库、或照搬当时的 `dsh.client` 协议；第四个要求 Web 服务一直开着。0.2.1 → 0.2.3 之间组合包、根守卫时序、`ctx.root.accessor`、会话事件表都动过，旧包装上去通常卡在启动装配。
+
 所以这里换了一条更稳的路：**不碰客户端协议，直接跑在进程内的 agent 服务上**。只用上游公开、且随版本演进的这几样东西：
 
 | 用途 | 接口 |
@@ -115,12 +124,20 @@ lib/ansi.js    颜色、显示宽度、换行
 test/          渲染单测 + 字节流回放器（把日志还原成屏幕）
 ```
 
+终端接管 stdout：有些不属于本界面的插件会把日志打到 stdout，那会直接糊在活动区里。入口把 `process.stdout.write` 换成 stderr，渲染器自己留着真正的 writer。
+
 `test/replay.mjs` 值得单独说：把一段输出字节流重新“放”成屏幕，用来确认重绘逻辑没有把旧行留在屏上——比对着截图猜快得多。
 
 ```sh
 node test/render.test.mjs          # 渲染与布局单测
 node test/replay.mjs log.raw 90 28 # 回放一段输出
 ```
+
+## 验证情况
+
+- `test/render.test.mjs`：布局、模态、工具卡省略、内联样式、擦除序列，10 项全过。
+- 真实模型跑通：流式思考 + `bash` 工具卡（两次连续调用）、`ask_user_question` 菜单往返、`/model` 列表、`/sessions` 与 `/resume`（含历史回放）、`/help`、`--resume`、Ctrl+C 取消。
+- 审批应答者（`approval/request`）与提问共用同一个菜单组件；当前默认沙箱下 `workspace-write` 很少触发提问，未单独跑通真实审批卡。
 
 ## 已知边界
 
