@@ -1,0 +1,44 @@
+# dsh-tui bundle patch: an in-process terminal surface over dsh-base.
+#
+# Everything the agent needs (loop, models, tools, persistence, sandbox,
+# approvals) comes from dsh-base. This layer adds only what a terminal surface
+# must supply itself: the coding persona, the Session-preset registry used by
+# resume, and the tool rows the Web/SDK surfaces also mount for a complete
+# toolset.
+
+- id: system-prompt
+  config:
+    personaPrefix: >-
+      You are a coding agent powered by the {{model}} model.
+
+# Session adoption reads the registry's projection.
+- id: agent-preset-registry
+  disabled: false
+
+- insert:
+    - id: tui-app
+      name: 'dsh-tui'
+      inject: [cmdlineArgs]
+
+    # Working directory service: /cd and the workspace-write boundary follow it.
+    - id: workspace
+      name: '@deepseek-ai/dsh-workspace'
+
+    # Per-prompt time context so the model reads the user's clock, not the host's guess.
+    - id: time-context
+      name: '@deepseek-ai/dsh-time-context'
+
+    # The model can ask structured questions; the terminal answers them.
+    - id: tool-ask-user
+      name: '@deepseek-ai/dsh-tool-ask-user'
+
+    # Deliverable registration and @path references, as on the other surfaces.
+    - id: present
+      name: '@deepseek-ai/dsh-tool-present'
+
+    - id: file-reference-local
+      name: '@deepseek-ai/dsh-file-reference-local'
+
+# The terminal owns stdout, so no row may write diagnostics there.
+- id: hmr
+  disabled: true

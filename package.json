@@ -1,0 +1,19 @@
+{
+  "name": "dsh-tui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "In-process terminal UI for DeepSeek Harness (dsh) — a coding-agent TUI built on the dsh plugin runtime",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
