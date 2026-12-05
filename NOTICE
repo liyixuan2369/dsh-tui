@@ -1,0 +1,38 @@
+dsh-tui — third-party notices
+=============================
+
+Visual design and dot-matrix wordmark
+-------------------------------------
+lib/theme.js    the "Gentle Mist Blue" dark palette, tool-category colours,
+                and prompt-box chrome colours
+lib/bigfont.js  the 5-row bold and classic glyph tables
+lib/render.js   tool-card layout (category dot, `⎿` result gutter) and the
+                centred launch wordmark
+
+are ported from dsh-TUI — https://github.com/ccch1mneyyy/dsh-TUI
+
+  MIT License
+
+  Copyright (c) 2026, chimney (ccch1mneyyy)
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+What was NOT taken: upstream's React/Ink component tree, its client-core
+vendoring, its protocol adapters, and its feature surface. Only the visual
+vocabulary above was reimplemented against this repository's own renderer.
