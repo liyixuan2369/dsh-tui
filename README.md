@@ -144,7 +144,7 @@ test/          渲染单测 + 字节流回放器（把日志还原成屏幕）
 
 ```sh
 node test/render.test.mjs   # 纯渲染 12 项
-node test/app.test.mjs      # 界面逻辑 12 项（无 dsh 安装时自动跳过）          # 渲染与布局单测
+node test/app.test.mjs      # 界面逻辑 12 项（无 dsh 安装时自动跳过）
 node test/replay.mjs log.raw 90 28 # 回放一段输出
 ```
 
