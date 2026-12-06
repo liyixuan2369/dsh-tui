@@ -109,9 +109,11 @@ dsh-tui --no-color            # NO_COLOR 环境变量同样生效
 
 ### 命令
 
-TUI 自己实现的：`/help` `/new` `/resume` `/sessions` `/model [id] [effort]` `/thinking` `/cwd` `/cd <path>` `/clear` `/quit`。
+TUI 自己实现的：`/help` `/new` `/resume` `/sessions` `/model [id\|list]` `/permission` `/thinking` `/cwd` `/cd [path]` `/clear` `/quit`。打 `/` 会出命令面板（边打边过滤，`Tab` 补全，`↑↓` 选）。
 
-其余转交运行时命令注册表，当前 profile 里有：`/compact` `/feedback` `/goal` `/permission` `/plan`。
+其余转交运行时命令注册表，当前 profile 里有：`/compact` `/feedback` `/goal` `/plan`。
+
+`/model`、`/cd`、`/permission`、`/resume` 不带参数时会弹选择器/输入框，不用背参数。
 
 ## 界面
 
