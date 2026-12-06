@@ -10,6 +10,8 @@ DeepSeek Harness 的**终端界面**（TUI）——为当前这一版 `@deepseek
 
 ![对话：工具卡 + ⎿ 结果槽 + 上下文条](docs/screenshot-chat.png)
 
+![命令面板：打 / 列出全部命令与说明](docs/screenshot-palette.png)
+
 ## 为什么不是装个现成的
 
 社区里能直接用的 TUI（`dsh-TUI`、`deepseek-harness-tui`、`@dsh-ui/tui` 等）都锁定在 `0.2.2-rc.x` 及更早：它们要么把上游的客户端内核整棵 vendored 进来，要么照搬当时的 `dsh.client` 协议。DSH 的插件面在 `0.2.1` → `0.2.3` 之间改过若干次（组合包、根守卫时序、`ctx.root.accessor`、会话事件表），旧包装上去通常卡在启动装配阶段。
