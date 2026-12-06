@@ -17,3 +17,5 @@ jobs:
         run: for file in lib/*.js test/*.mjs; do node --check "$file"; done
       - name: Renderer, palette and layout checks
         run: node test/render.test.mjs
+      - name: App-level checks (skipped without a dsh install)
+        run: node test/app.test.mjs
