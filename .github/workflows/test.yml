@@ -1,0 +1,19 @@
+name: test
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - name: Syntax check every module
+        run: for file in lib/*.js test/*.mjs; do node --check "$file"; done
+      - name: Renderer, palette and layout checks
+        run: node test/render.test.mjs

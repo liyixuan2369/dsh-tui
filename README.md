@@ -1,5 +1,7 @@
 # dsh-tui
 
+[![test](https://github.com/liyixuan2369/dsh-tui/actions/workflows/test.yml/badge.svg)](https://github.com/liyixuan2369/dsh-tui/actions/workflows/test.yml) [![license](https://img.shields.io/badge/license-MIT-7DA1DE.svg)](LICENSE)
+
 DeepSeek Harness 的**终端界面**（TUI）——为当前这一版 `@deepseek-ai/dsh`（`0.2.3-alpha.3`）重写的版本。
 
 一个进程，没有浏览器，没有 Electron，没有第二套协议：dsh-base 提供 agent 循环、模型、工具、持久化、沙箱与审批，本包只加一层终端界面，订阅的正是 Web 客户端渲染的同一组 `session/event` 与 `agent/assistant-stream` 通道。
