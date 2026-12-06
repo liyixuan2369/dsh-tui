@@ -100,7 +100,7 @@ dsh-tui --no-color            # NO_COLOR 环境变量同样生效
 | --- | --- |
 | `enter` | 发送；运行中发送会排队到下一轮 |
 | `alt+enter` | 输入换行（多行 prompt） |
-| `↑` / `↓` | 历史输入 |
+| `↑` / `↓` | 历史输入（跨进程保留在 `$DSH_HOME/tui/history.json`，命令与连续重复不入库） |
 | `←` / `→` / `home` / `end` | 行内移动 |
 | `ctrl+c` | 取消当前轮；空行上连按两次退出 |
 | `ctrl+d` | 退出 |
