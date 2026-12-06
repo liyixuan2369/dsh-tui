@@ -152,9 +152,11 @@ node test/replay.mjs log.raw 90 28 # 回放一段输出
 
 ## 验证情况
 
-- `test/render.test.mjs`：布局、模态、工具卡省略、开屏字标、内联样式、擦除序列，13 项全过。
-- 真实模型跑通：流式思考 + `bash` 工具卡（两次连续调用）、`ask_user_question` 菜单往返、`/model` 列表、`/sessions` 与 `/resume`（含历史回放）、`/help`、`--resume`、Ctrl+C 取消。
-- 审批应答者（`approval/request`）与提问共用同一个菜单组件；当前默认沙箱下 `workspace-write` 很少触发提问，未单独跑通真实审批卡。
+- `test/render.test.mjs`：纯模块 12 项（布局、光标、字宽、调色板、字形、擦除序列、字节解码），无 dsh 安装也能跑。
+- `test/app.test.mjs`：界面逻辑 13 项（输入框几何、活动区预算、上下文条、模态框、命令面板、流式渲染），缺运行时会自动跳过。
+- 真实模型跑通：流式思考与正文、连续两次 `bash` 工具卡、`ask_user_question` 菜单往返、`/model` 选择器、`/sessions` 与 `/resume`（含历史回放）、`--resume`、`/help`、`/cd` 输入框、`/permission` 选择器。
+- **审批卡片端到端**：`/permission` 切到 `read-only` → 让模型写工作区文件 → 沙箱拒绝并报“可升级” → 模型带 `sandbox_permissions` 重试 → 弹出 `approve bash?` 面板（显示升级理由）→ 选 `allow once` → 工具以 `workspace-write` 重跑成功、文件落盘（`docs/` 外临时文件已清理）。
+- Ctrl+C 取消一轮、`/quit` 正常退出并复原终端（光标、bracketed paste、SGR）。
 
 ## 已知边界
 

@@ -139,6 +139,20 @@ check('accepting the palette completes the draft without submitting', () => {
   assert.equal(app.input.buffer, '/model ')
   assert.equal(app.input.cursor, 7)
 })
+check('a modal survives a detail longer than the box (regression: padTo)', () => {
+  const app = fakeApp(24, 60)
+  app.modal = {
+    kind: 'menu',
+    title: 'approve bash?',
+    detail: 'x'.repeat(400),
+    options: [{ label: 'allow once', description: 'run this one tool call' }, { label: 'reject' }],
+    multiSelect: false, selected: new Set(), index: 0, resolve: () => {},
+  }
+  const block = app.renderModal(60)
+  assert.ok(block.lines.length > 3)
+  for (const line of block.lines) assert.ok(stringWidth(line) <= 60, `row overflows: ${stringWidth(line)}`)
+})
+
 check('coloured themes never throw on a modal (regression: missing token)', () => {
   for (const mode of ['truecolor', '256']) {
     const coloured = createTheme({ mode })
