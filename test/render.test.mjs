@@ -174,6 +174,39 @@ check('padding respects display width', () => {
   assert.equal(stringWidth(padTo('abc', 6)), 6)
 })
 
+check('the / palette offers commands and model ids', () => {
+  const app = fakeApp(30, 90)
+  app.agent = { session: {} }
+  app.ctx = { get: () => undefined }
+  app.input.buffer = '/'
+  app.input.cursor = 1
+  const all = app.paletteItems()
+  assert.ok(all.length >= 8, `only ${all.length} commands offered`)
+  assert.ok(all.every((item) => item.label.startsWith('/')))
+  app.input.buffer = '/mo'
+  app.input.cursor = 3
+  assert.deepEqual(app.paletteItems().map((item) => item.label), ['/model'])
+  app.modelCatalog = [{ id: 'deepseek-flash', name: 'Flash' }, { id: 'deepseek-v4-pro', name: 'Pro' }]
+  app.input.buffer = '/model '
+  app.input.cursor = 7
+  assert.deepEqual(app.paletteItems().map((item) => item.label), ['deepseek-flash', 'deepseek-v4-pro'])
+  app.input.buffer = '/model v4'
+  assert.deepEqual(app.paletteItems().map((item) => item.insert), ['/model deepseek-v4-pro'])
+  assert.deepEqual(app.paletteItems.call({ ...app, paletteDismissed: true, input: { buffer: '/', cursor: 1 } }), [])
+})
+
+check('accepting the palette completes the draft without submitting', () => {
+  const app = fakeApp(30, 90)
+  app.agent = { session: {} }
+  app.ctx = { get: () => undefined }
+  app.scheduleRender = () => {}
+  app.input.buffer = '/mo'
+  app.input.cursor = 3
+  assert.equal(app.acceptPalette(), true)
+  assert.equal(app.input.buffer, '/model ')
+  assert.equal(app.input.cursor, 7)
+})
+
 check('erase sequence walks back to the region top', () => {
   const term = new Terminal({ out: { write() {}, on() {}, removeListener() {}, columns: 80, rows: 24 }, input: {}, style: theme })
   term.liveRows = 3

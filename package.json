@@ -15,7 +15,9 @@
     "cordis.patch.yml",
     "README.md",
     "NOTICE",
-    "docs/"
+    "docs/",
+    "bin/",
+    "LICENSE"
   ],
   "engines": {
     "node": "^24.22.3 || >=26.13.1"
@@ -35,5 +37,8 @@
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
+  },
+  "bin": {
+    "dsh-tui": "bin/dsh-tui"
   }
 }

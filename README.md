@@ -41,25 +41,41 @@ DeepSeek Harness 的**终端界面**（TUI）——为当前这一版 `@deepseek
 
 ## 安装
 
-已经装好了（本机）：
-
-```
-/home/user/dsh-tui                      # 包本体
-~/.dsh/profiles/tui                     # profile：dsh-base + dsh-tui
-~/.npm-global/bin/dsh-tui               # 启动脚本
-```
-
-启动：
+它是 dsh 的一个 **profile 插件包**，不是独立应用：需要一个已经装好 `@deepseek-ai/dsh` 的环境。
 
 ```sh
-dsh-tui                       # 或 dsh --profile tui
+# 1. 拿到代码
+git clone https://github.com/liyixuan2369/dsh-tui.git ~/dsh-tui
+cd ~/dsh-tui
+
+# 2. 让包内 import 解析到宿主的 @deepseek-ai（同一份模块实例，不能复制）
+mkdir -p node_modules
+ln -sfn "$(npm root -g)/@deepseek-ai/dsh/node_modules/@deepseek-ai" node_modules/@deepseek-ai
+
+# 3. 建 profile
+mkdir -p ~/.dsh/profiles/tui/node_modules
+ln -sfn ~/dsh-tui ~/.dsh/profiles/tui/node_modules/dsh-tui
+cat > ~/.dsh/profiles/tui/package.json <<'JSON'
+{
+  "name": "dsh-profile-tui",
+  "private": true,
+  "dependencies": { "dsh-tui": "link:~/dsh-tui" },
+  "dsh": { "profile": { "bundles": ["@deepseek-ai/dsh-base", "dsh-tui"] } }
+}
+JSON
+
+# 4. 启动
+~/dsh-tui/bin/dsh-tui --help    # 验证装配（不花 token）
+~/dsh-tui/bin/dsh-tui           # 进去
 ```
 
-从零复刻（本地包 + `node_modules/@deepseek-ai` scope 软链 + profile + 启动脚本）的完整步骤见 **[docs/INSTALL.md](docs/INSTALL.md)**。装完验证装配只需要：
+想在任何目录直接敲 `dsh-tui`，把 `bin/dsh-tui` 链到 PATH 里：
 
 ```sh
-dsh --profile tui --help      # 打印帮助、退出码 0，不花模型 token
+ln -sfn ~/dsh-tui/bin/dsh-tui ~/.local/bin/dsh-tui   # 或 ~/.npm-global/bin/
 ```
+
+逐步说明、原理与常见报错见 **[docs/INSTALL.md](docs/INSTALL.md)**。
 
 ## 用法
 

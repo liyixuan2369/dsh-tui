@@ -1,0 +1,16 @@
+#!/bin/sh
+# dsh-tui — boot the DeepSeek Harness terminal profile.
+#
+# The profile must exist at $DSH_HOME/profiles/tui (see docs/INSTALL.md).
+# This launcher is only a thin wrapper around `dsh --profile tui`.
+set -e
+if command -v dsh >/dev/null 2>&1; then
+  exec dsh --profile tui "$@"
+fi
+for candidate in "$HOME/.npm-global/bin/dsh" /usr/local/bin/dsh /usr/bin/dsh; do
+  if [ -x "$candidate" ]; then
+    exec "$candidate" --profile tui "$@"
+  fi
+done
+echo "dsh-tui: cannot find the dsh launcher; install @deepseek-ai/dsh first" >&2
+exit 127
