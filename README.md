@@ -111,11 +111,13 @@ dsh-tui --no-color            # NO_COLOR 环境变量同样生效
 
 ### 命令
 
-TUI 自己实现的：`/help` `/new` `/resume` `/sessions` `/model [id\|list]` `/permission` `/thinking` `/cwd` `/cd [path]` `/clear` `/quit`。打 `/` 会出命令面板（边打边过滤，`Tab` 补全，`↑↓` 选）。
+TUI 自己实现的：`/help` `/new` `/resume` `/sessions` `/model [id\|list]` `/permission` `/thinking` `/cwd` `/cd [path]` `/export [path]` `/notify [on\|off]` `/clear` `/quit`。打 `/` 会出命令面板（边打边过滤，`Tab` 补全，`↑↓` 选）。
 
 其余转交运行时命令注册表，当前 profile 里有：`/compact` `/feedback` `/goal` `/plan`。
 
 `/model`、`/cd`、`/permission`、`/resume` 不带参数时会弹选择器/输入框，不用背参数。
+
+`/export` 把当前转录写成 Markdown（默认落在工作目录，文件名带会话 id 与时间戳），工具结果按行数截断、思考收进 `<details>`。粘贴超过 4000 字符会先确认；一轮跑超过 10 秒结束时响铃并发出 OSC 9 通知（`/notify off` 可关）。`dsh-tui --continue` 直接续上当前目录最近一次会话。
 
 ## 界面
 
@@ -127,6 +129,7 @@ TUI 自己实现的：`/help` `/new` `/resume` `/sessions` `/model [id\|list]` `
 - **工作行与上下文条**：输入框上方常驻一条 `▱▱▱▱▱ · 8.0k/1.0M · 6% · tools 309`（用背景色块填，无色终端退化成 `▰▱`）；运行时上面多一行 `◐ Thinking · 12s ↓170`（月亮相位 spinner）。
 - **流式**：思考在 `✻` 下最多 4 行、正文最多 10 行实时重绘；提交时整段落到转录里，落点和流式时同列，不会横向跳。
 - **审批/提问**：圆角菜单面板，`↑/↓` 选、`enter` 确认、`esc` 取消，多选空格。
+- **导出**：`/export` 把转录写成 Markdown（工具结果按预算截断、思考折叠成 `<details>`），文件名带会话 id 和时间戳。
 - **追加式转录**：只有底部活动区重绘，已完成内容一次性写进终端回滚缓冲区，所以原生滚动、搜索、复制都还能用。终端 stdin/stdout/stderr 都由界面接管：插件日志进 `~/.dsh/logs/tui.log`，只有像故障的行才升成转录里的 notice。
 
 ## 结构
@@ -161,6 +164,10 @@ node test/replay.mjs log.raw 90 28 # 回放一段输出
 - 真实模型跑通：流式思考与正文、连续两次 `bash` 工具卡、`ask_user_question` 菜单往返、`/model` 选择器、`/sessions` 与 `/resume`（含历史回放）、`--resume`、`/help`、`/cd` 输入框、`/permission` 选择器。
 - **审批卡片端到端**：`/permission` 切到 `read-only` → 让模型写工作区文件 → 沙箱拒绝并报“可升级” → 模型带 `sandbox_permissions` 重试 → 弹出 `approve bash?` 面板（显示升级理由）→ 选 `allow once` → 工具以 `workspace-write` 重跑成功、文件落盘（`docs/` 外临时文件已清理）。
 - Ctrl+C 取消一轮、`/quit` 正常退出并复原终端（光标、bracketed paste、SGR）。
+- `/export` 导出后逐行为 Markdown（标题、会话元信息、`## You` / `## Assistant`、`### Tool: bash` + 围栏代码块）。
+- `--continue` 续上当前目录最近一次会话；`/new` 在回合进行中会先取消旧回合，不再把 spinner 带进新会话。
+- 粘贴 5,039 字符触发确认面板，选 `paste` 后进输入框；输入框最多长到 10 行再内部滚动。
+- 输入历史跨进程保留（`$DSH_HOME/tui/history.json`），命令与连续重复不入库。
 
 ## 已知边界
 

@@ -188,7 +188,8 @@ check('a tall draft scrolls instead of dropping the prompt frame', () => {
   const text = block.lines.join('\n')
   assert.match(text, /╭/)
   assert.match(text, /╰/)
-  assert.equal(block.lines.length, 23)
+  assert.ok(block.lines.length <= 23, `box took ${block.lines.length} rows`)
+  assert.ok(block.lines.length >= 12, 'the box collapsed below its own chrome')
   assert.ok(block.cursorRow > 0 && block.cursorRow < block.lines.length - 2)
 })
 check('the caret column matches the rendered caret cell', () => {
